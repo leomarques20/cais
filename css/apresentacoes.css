@@ -1,0 +1,47 @@
+/* Apresentações: conteúdo dos slides (vale também para o PDF, que carrega só este arquivo e fontes.css) */
+.ap-slide { position: relative; overflow: hidden; font-family: -apple-system, Helvetica, Arial, sans-serif; text-rendering: geometricPrecision; -webkit-text-size-adjust: none; text-size-adjust: none; }
+.ap-el { position: absolute; box-sizing: border-box; }
+.ap-fundo, .ap-mestre { position: absolute; inset: 0; pointer-events: none; }
+.ap-text { position: absolute; inset: 0; display: flex; flex-direction: column; line-height: 1.2; overflow: hidden; overflow-wrap: break-word; outline: none; }
+.ap-tc { flex: none; width: 100%; min-height: 1em; outline: none; }
+.ap-text p { margin: 0 0 .3em; }
+.ap-text ul, .ap-text ol { margin: 0; padding-left: 1.1em; }
+.ap-text li { margin: 0 0 .35em; }
+.ap-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.ap-rec { position: absolute; inset: 0; overflow: hidden; }
+.ap-img img { width: 100%; height: 100%; max-width: none; display: block; }
+.ap-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 18px; }
+
+/* texto vindo do PowerPoint: parágrafos com recuo, espaço e marcador próprios */
+.ap-text.ox { overflow: visible; }
+.ox .ap-tc, .ap-cel.ox { white-space: pre-wrap; overflow-wrap: break-word; }
+.ox p { margin: 0; box-sizing: border-box; }
+.ox p:first-child { padding-top: 0 !important; }
+.ox p:last-child { padding-bottom: 0 !important; }
+.ox a { color: inherit; text-decoration: underline; }
+.ox sup, .ox sub { font-size: .66em; line-height: 0; }
+.ox sup { vertical-align: .45em; }
+.ox sub { vertical-align: -.2em; }
+.ox p.b::before { content: var(--b, '•'); display: inline-block; text-indent: 0; min-width: var(--rec, 0px); color: var(--bc, inherit); font-family: var(--bf, inherit); font-size: var(--bs, inherit); font-weight: var(--bw, inherit); font-style: normal; text-decoration: none; white-space: pre; line-height: 1; }
+
+/* tabelas */
+.ap-tab { border-collapse: collapse; table-layout: fixed; border-spacing: 0; }
+.ap-tab td { padding: 0; overflow-wrap: break-word; }
+.ap-cel { box-sizing: border-box; outline: none; line-height: 1.2; min-height: 1em; }
+.ap-cel p { margin: 0; }
+
+/* editor */
+.ap-thumb .ap-mini { aspect-ratio: var(--ap-ar, 16/9); background: #fff; }
+.ap-thumb.oculto .ap-mini { opacity: .4; }
+.ap-thumb.oculto .ap-nnum { text-decoration: line-through; }
+.ap-stage .ap-el.oco { pointer-events: none; }
+.ap-stage .ap-el.oco svg * { pointer-events: visiblePainted; }
+.ap-stage .ap-el.oco svg [stroke="transparent"] { pointer-events: stroke; }
+.ap-stage .ap-el.oco:hover { outline: none; }
+.ap-stage .ap-text.ox { pointer-events: none; }
+.ap-stage .ap-text.ox .ap-tc { pointer-events: auto; }
+.ap-stage [contenteditable=true] { cursor: text; user-select: text; -webkit-user-select: text; }
+.ap-stage .ap-tab td.on { box-shadow: inset 0 0 0 2px rgba(10, 132, 255, .75); }
+.ap-stage .ap-cel[contenteditable=true] { box-shadow: inset 0 0 0 2px #0a84ff; }
+.ap-abrindo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 22px; border-radius: 12px; background: var(--win-bg); color: var(--text); font-size: 14px; box-shadow: 0 0 0 1px var(--separator), 0 10px 30px rgba(0, 0, 0, .18); z-index: 20; }
+.ap.abrindo .ap-stage-inner, .ap.abrindo .ap-thumb { visibility: hidden; }

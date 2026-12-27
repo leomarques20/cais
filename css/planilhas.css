@@ -1,0 +1,100 @@
+/* Grade das Planilhas. As células ficam em painéis posicionados: o principal, o de cima e o da esquerda (congelados) e o canto. */
+.sp { --pl-borda: #000; --pl-texto: var(--text); }
+#os[data-theme="dark"] .sp { --pl-borda: #a0a0a5; }
+.sp .sp-scroll { background: var(--win-bg); overscroll-behavior: contain; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.sp .pl-folha { position: relative; z-index: 0; display: block; color: var(--pl-texto); }
+/* O Excel não usa kerning nem ligaduras nas células: assim o texto ocupa a mesma largura. */
+.sp .pl-folha.xl .t, .sp .pl-medidor.xl .t { font-kerning: none !important; font-variant-ligatures: none !important; }
+#os:not([data-theme="dark"]) .sp .pl-folha.xl { --pl-texto: #000; --sp-line: #d9d9dd; }
+.pl-painel { position: absolute; left: 0; top: 0; isolation: isolate; }
+.pl-painel.mm { z-index: 0; }
+.pl-painel.tm, .pl-painel.ml, .pl-painel.tt { width: 100%; height: 100%; overflow: hidden; background: var(--win-bg); }
+.pl-sobre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.pl-sobre > * { pointer-events: auto; }
+.pl-topo { position: sticky; top: 0; z-index: 3; }
+.pl-lado { position: sticky; left: 0; z-index: 2; }
+.pl-canto { position: sticky; left: 0; height: 100%; z-index: 4; }
+.pl-painel tr, .pl-cab { display: block; }
+.pl-cab { position: absolute; left: 0; top: 0; z-index: 2; }
+.pl-folha:not(.fixa-l) .pl-sobre, .pl-folha:not(.fixa-c) .pl-lado .pl-sobre, .pl-folha:not(.fixa-c) .pl-canto .pl-sobre { display: none; }
+.pl-folha.fixa-l .pl-lado .pl-sobre, .pl-folha.fixa-c .pl-lado .pl-sobre { display: block; }
+.pl-folha:not(.fixa-c) .pl-lado .pl-sobre { display: none; }
+/* linha que separa o que está congelado */
+.pl-folha.fixa-l .pl-topo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--text-2); z-index: 5; pointer-events: none; }
+.pl-folha.fixa-c .pl-lado::after, .pl-folha.fixa-c .pl-canto::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--text-2); z-index: 5; pointer-events: none; }
+
+/* desfaz um a um o estilo antigo de tabela ("all: unset" aqui triplicaria o custo de rolar) */
+.sp .sp-grid td { display: block; position: absolute; box-sizing: border-box; padding: 0; border: 0; overflow: visible; white-space: inherit; color: inherit; background-clip: border-box; cursor: cell; }
+.sp .sp-grid td.fora { pointer-events: none; }
+.sp .sp-grid td.n::after { content: ""; position: absolute; right: 1px; top: 0; border: 3.5px solid transparent; border-top-color: #ff3b30; border-right-color: #ff3b30; }
+.pl-linhas { position: absolute; z-index: 0; pointer-events: none; overflow: visible; fill: none; shape-rendering: crispEdges; }
+.t { position: absolute; top: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; overflow: hidden; white-space: pre; pointer-events: none; box-sizing: border-box; }
+.t.q { white-space: pre-wrap; overflow-wrap: anywhere; }
+.t.ac { justify-content: center; text-align: center; } .t.ar { justify-content: flex-end; text-align: right; }
+.t.aj, .t.ad { text-align: justify; white-space: pre-wrap; overflow-wrap: anywhere; } .t.ad { text-align-last: justify; }
+.t.vc { align-items: center; } .t.vt { align-items: flex-start; }
+.pl-medidor { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; contain: strict; }
+.pl-medidor .t { position: static; display: block; overflow: visible; box-sizing: content-box; }
+.pl-barra { position: absolute; left: 2px; top: 2px; bottom: 3px; max-width: calc(100% - 5px); }
+.pl-icone { position: absolute; left: 3px; bottom: 3px; z-index: 1; }
+.pl-icone svg { display: block; width: 100%; height: 100%; }
+.pl-filtro { position: absolute; right: 2px; bottom: 2px; width: 17px; height: 17px; max-width: 100%; max-height: 100%; z-index: 2; border-radius: 4px; background: #f4f4f6; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .35); cursor: default; }
+.pl-filtro::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -2px 0 0 -4px; border: 4px solid transparent; border-top-color: #48484a; border-bottom: 0; }
+.pl-filtro.on { background: var(--accent); }
+.pl-filtro.on::after { border-top-color: #fff; }
+
+.sp .sp-grid th { position: absolute; top: 0; left: 0; z-index: auto; box-sizing: border-box; display: grid; place-items: center; padding: 0; border: 0; background: var(--sp-head); border-right: 1px solid var(--sp-line); border-bottom: 1px solid var(--sp-line); font: 500 11.5px var(--font); color: var(--text-2); cursor: default; overflow: visible; }
+.sp .sp-grid th.on { background: linear-gradient(rgba(var(--accent-rgb), .16), rgba(var(--accent-rgb), .16)), var(--sp-head); color: var(--accent); }
+.sp .sp-grid th.sp-corner { z-index: 1; }
+.sp .sp-grid th[data-c].salto { box-shadow: inset 3px 0 0 -1px var(--text-3); } .sp .sp-grid th[data-r].salto { box-shadow: inset 0 3px 0 -1px var(--text-3); }
+.pl-ra { position: absolute; left: 0; right: 0; bottom: -3px; height: 6px; cursor: row-resize; z-index: 2; }
+.sp .sp-rz { right: -3px; width: 6px; }
+
+.sp .sp-layer { z-index: 1; }
+.sp .sp-layer.alta { z-index: 6; }
+.sp .sp-selbox { z-index: 3; }
+.sp .sp-layer .sp-selbox { border-radius: 0; }
+.sp .sp-fill { z-index: 1; }
+.pl-alca { display: none; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); pointer-events: auto; touch-action: none; }
+.pl-alca.a { left: -8px; top: -8px; } .pl-alca.b { right: -8px; bottom: -8px; }
+@media (pointer: coarse) { .pl-alca { display: block; } .sp .sp-fill { right: calc(50% - 6px); bottom: -7px; width: 12px; height: 12px; } .pl-alca::before { content: ""; position: absolute; inset: -10px; } }
+.sp .sp-edit { margin: 0; border-radius: 0; padding: 0 2px; resize: none; overflow: auto; overflow-wrap: anywhere; scrollbar-width: none; }
+.sp .sp-edit::-webkit-scrollbar { display: none; }
+.sp textarea.sp-fx { padding: 3px 8px; line-height: 18px; resize: none; overflow: auto; scrollbar-width: none; box-sizing: border-box; display: block; }
+.sp .sp-fxbar { align-items: flex-start; }
+.sp .sp-fxicon { padding-top: 2px; }
+.pl-lista { position: absolute; width: 18px; height: 20px; border: 0; border-radius: 4px; background: var(--control-bg); box-shadow: 0 0 0 .5px var(--text-3), 0 1px 3px rgba(0, 0, 0, .25); padding: 0; z-index: 3; }
+.pl-lista::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -2px 0 0 -4px; border: 4px solid transparent; border-top-color: var(--text); border-bottom: 0; }
+.pl-nota { position: absolute; z-index: 4; width: 220px; background: #fff8d6; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 6px 18px rgba(0, 0, 0, .22); padding: 6px; }
+.pl-nota textarea { display: block; width: 100%; min-height: 64px; border: 0; background: none; resize: vertical; outline: none; font: 12px/1.35 var(--font); color: #3a3000; field-sizing: content; max-height: 220px; }
+
+.sp .sp-chart.xl { border-radius: 2px; box-shadow: 0 0 0 1px #d9d9d9; background: #fff; color: #333; }
+.sp .sp-chart.xl .sp-chhead { height: 30px; }
+.sp .sp-chart.xl .sp-chtitle { text-align: center; font-size: 14px; font-weight: 500; color: #404040; }
+.sp .sp-chart.xl.semt .sp-chhead { height: 8px; overflow: visible; }
+.sp .sp-chart.xl .of-select, .sp .sp-chart.xl .sp-chdel, .sp .sp-chart.xl .sp-chrz, .sp .sp-chart.xl.semt .sp-chtitle { visibility: hidden; position: absolute; }
+.sp .sp-chart.xl .sp-chdel { right: 4px; top: 4px; color: #666; } .sp .sp-chart.xl .of-select { right: 30px; top: 5px; color: #333; }
+.sp .sp-chart.xl.sel .of-select, .sp .sp-chart.xl.sel .sp-chdel, .sp .sp-chart.xl.sel .sp-chrz { visibility: visible; }
+.pl-obj.sel { box-shadow: 0 0 0 2px var(--accent) !important; }
+.pl-img { position: absolute; z-index: 2; pointer-events: auto; touch-action: none; cursor: move; }
+.pl-corte { position: absolute; inset: 0; overflow: hidden; }
+.pl-corte img { position: absolute; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+.pl-img .sp-chdel, .pl-img .sp-chrz { display: none; } .pl-img.sel .sp-chdel { display: block; position: absolute; right: 3px; top: 3px; background: rgba(255, 255, 255, .85); color: #333; } .pl-img.sel .sp-chrz { display: block; }
+
+.sp .sp-tab.cor { box-shadow: inset 0 -3px 0 -0.5px var(--pl-aba); border-radius: 6px 6px 3px 3px; }
+.sp .sp-tab.cor.on { box-shadow: inset 0 -3px 0 -0.5px var(--pl-aba), 0 0 0 .5px var(--separator), 0 1px 2px rgba(0, 0, 0, .1); }
+.pl-nome { border: 0; outline: none; background: none; font: inherit; color: inherit; padding: 0; text-align: center; }
+.pl-zoom { display: flex; align-items: center; padding: 0 8px 0 0; flex: none; color: var(--text-2); }
+.pl-zoom button { border: 0; background: none; min-width: 22px; height: 22px; border-radius: 5px; padding: 0 4px; font-size: 12px; color: inherit; } .pl-zoom button:hover { background: var(--hover); }
+.pl-zoomv { min-width: 42px !important; font-variant-numeric: tabular-nums; }
+.pl-ff { width: 112px; } .pl-fs { width: 54px; }
+.sp.ins-on .of-formatbar .pl-ff, .sp.ins-on .of-formatbar .pl-fs, .sp.ins-on .of-formatbar .pl-fs + .of-sep { display: none; }
+.pl-num { width: 70px !important; flex: none; }
+.pl-cod { font-family: var(--mono); font-size: 10.5px; overflow-wrap: anywhere; }
+.sp .of-inspector .of-row .of-btn { width: 26px; } .sp .of-inspector .of-sep { margin: 0 2px; }
+.pl-pop { position: absolute; z-index: 40; width: 240px; max-height: min(420px, calc(100% - 12px)); display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 10px; background: var(--win-bg); color: var(--text); box-shadow: 0 0 0 .5px var(--text-3), 0 12px 36px rgba(0, 0, 0, .3); }
+.pl-op { border: 0; background: none; text-align: left; padding: 4px 6px; border-radius: 5px; color: inherit; font-size: 12.5px; } .pl-op:hover { background: var(--accent); color: #fff; }
+.pl-valores { overflow-y: auto; min-height: 60px; display: flex; flex-direction: column; gap: 3px; padding: 4px 2px; border-top: 1px solid var(--separator); border-bottom: 1px solid var(--separator); } .pl-valores .of-check { flex: none; overflow-wrap: anywhere; }
+.pl-botoes { display: flex; gap: 6px; justify-content: flex-end; }
+.sp.abrindo .of-center::after { content: "Abrindo…"; position: absolute; inset: 0; display: grid; place-items: center; background: var(--win-bg); color: var(--text-2); font-size: 14px; z-index: 20; }
+@media (max-width: 760px) { .sp.ins-on .of-inspector { background: var(--win-bg); } .sp .sp-stat { display: none; } .pl-zoomv { min-width: 34px !important; } }

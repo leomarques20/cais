@@ -1,0 +1,7 @@
+# Segredos e coisas locais: nunca vão para o GitHub
+.chave-ssh.txt
+.env*
+node_modules/
+.DS_Store
+teste-local/
+_site/

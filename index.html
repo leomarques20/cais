@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1c1c1e">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- O iOS lê isto só ao instalar o ícone. "default": a página começa logo abaixo da barra de status (css/iphone.css, ios-opaco).
+     Ícones antigos, instalados com black-translucent, seguem no modo ios-vidro. -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cais">
+<meta name="description" content="Cais: um desktop no navegador, instalável como app.">
+<title>Cais</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/os.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/controle.css">
+  <link rel="stylesheet" href="css/escritorio.css">
+  <link rel="stylesheet" href="css/documentos.css">
+  <link rel="stylesheet" href="css/planilhas.css">
+  <link rel="stylesheet" href="css/apresentacoes.css">
+  <link rel="stylesheet" href="css/pmos.css">
+  <link rel="stylesheet" href="css/macos.css">
+  <link rel="stylesheet" href="css/apps-macos.css">
+  <link rel="stylesheet" href="css/aparelho.css">
+  <link rel="stylesheet" href="css/iphone.css">
+</head>
+<body>
+<div id="os">
+  <div id="wallpaper"></div>
+  <div id="desktop-icons"></div>
+  <div id="spaces"></div>
+  <div id="snap-preview" hidden></div>
+  <header id="menubar"></header>
+  <nav id="dock"></nav>
+  <div id="overlays"></div>
+</div>
+<div id="app-root"></div>
+<noscript>O Cais precisa de JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

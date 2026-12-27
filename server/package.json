@@ -1,0 +1,11 @@
+{
+  "name": "cais-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor do Cais: arquivos do app, pareamento tela-celular e ponte SSH",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0", "ssh2": "^1.16.0" },
+  "devDependencies": { "@xterm/xterm": "^5.5.0", "@xterm/addon-fit": "^0.10.0" }
+}

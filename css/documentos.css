@@ -1,0 +1,47 @@
+/* Documentos: folhas na tela e formatação que vem do Word. */
+
+/* Aptos (padrão do Word atual) não existe no iPhone: substituta ajustada para a mesma largura média. */
+@font-face { font-family: 'Cais Aptos'; src: local('Helvetica Neue'), local('HelveticaNeue'), local('Arial'); size-adjust: 96%; }
+@font-face { font-family: 'Cais Aptos'; font-weight: 700; src: local('Helvetica Neue Bold'), local('HelveticaNeue-Bold'), local('Arial Bold'); size-adjust: 94.5%; }
+
+.dc-paper { position: relative; }
+.dc-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flow-root; overflow: clip; isolation: isolate; }
+.dc-sheet .dc-page { box-sizing: border-box; box-shadow: none; }
+.dc-folhas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.dc-folha { position: absolute; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 .5px rgba(0, 0, 0, .06); isolation: isolate; overflow: hidden; }
+
+/* Espaçadores fora do texto editável: <i> tem a altura do miolo da folha, <b> a das margens entre uma folha e outra. */
+.dc-fluxo { height: 0; }
+.dc-fluxo i, .dc-fluxo b { float: left; clear: left; width: 0; pointer-events: none; }
+.dc-fluxo b { width: 100%; }
+.dc-fluxo b.solta { width: 0; }
+
+/* Quebra de página: um bloco da altura de uma folha só cabe no começo da próxima; a margem negativa devolve o espaço. */
+.dc-sheet .dc-page hr.pb { display: flow-root; width: 100%; height: var(--pc); margin: 1px 0 calc(-1 * var(--pc)); padding: 0; border: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.dc-sheet .dc-page hr.pb[data-s] { display: block; width: 0; height: var(--fh, 0); margin: 0; overflow: visible; }
+.dc-sheet .dc-page hr.pb::after { content: none; }
+.dc-sheet .dc-page :has(+ hr.pb), .dc-sheet .dc-page .wsec:has(+ hr.pb) > :last-child, .dc-sheet .dc-page .wl:has(+ hr.pb) > :last-child { margin-bottom: 0 !important; }
+/* Nada pode ser mais alto que o miolo da folha: não caberia em nenhuma. */
+.dc-sheet .dc-page img { max-height: calc(var(--pc) - 12px); }
+.dc-sheet .dc-page img.dc-alto { object-fit: contain; object-position: left; }
+.dc-sheet .dc-page .ws { max-height: calc(var(--pc) - 12px); }
+.dc-sheet .dc-esp td { padding: 0; border: 0; box-sizing: border-box; background: none; }
+.dc-sheet tr.dc-esp[data-th], .dc-sheet tr.dc-esp th { user-select: none; }
+
+/* Cabeçalho e rodapé */
+.dc-hf { position: absolute; left: 0; top: 0; width: 100%; box-sizing: border-box; }
+.dc-hf.rod { display: flex; flex-direction: column; justify-content: flex-end; }
+.dc-hf.medida { visibility: hidden; display: flow-root; width: auto; }
+.dc-hf:not(.dcw) { font: 9pt -apple-system, Helvetica, Arial; color: #8e8e93; text-align: center; }
+.dc-hf:not(.dcw) p { margin: 0; }
+.dc-faixa .dc-folhas { z-index: 5; pointer-events: none; }
+.dc-faixa .dc-folha { background: rgba(255, 255, 255, .62); }
+.dc-hf.editando { pointer-events: auto; outline: none; min-height: 34px; background: #fff; box-shadow: 0 0 0 2px rgba(10, 132, 255, .55); color: #000; }
+.dc-hf.rod.editando { top: auto; bottom: 0; height: auto !important; padding-bottom: 12px !important; }
+
+.dc-medidas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.dc-medidas label { font-size: 11px; color: var(--text-2); display: flex; flex-direction: column; gap: 2px; }
+.dc-abrindo .dc-canvas { opacity: .5; transition: opacity .2s .25s; }
+.dc .of-status { gap: 12px; }
+.dc .of-status > span { white-space: nowrap; }
+@media (max-width: 760px) { .dc .of-status > span:nth-child(2) { display: none; } }

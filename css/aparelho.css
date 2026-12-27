@@ -1,0 +1,47 @@
+/* Painéis de Abrir e Salvar: folhas que descem da barra de título, como no macOS. */
+.folha-fundo { position: absolute; inset: 0; z-index: 60; display: flex; justify-content: center; align-items: flex-start; padding: 28px 10px 10px; background: rgba(0, 0, 0, .18); border-radius: inherit; overflow: hidden; animation: folhaFundo .16s ease both; }
+#overlays > .folha-fundo { position: fixed; z-index: 9600; padding-top: calc(var(--topo) + 60px); }
+.window.fullscreen > .folha-fundo { padding-top: calc(var(--topo) + 60px); }
+@keyframes folhaFundo { from { opacity: 0; } }
+.folha-fundo.saindo { opacity: 0; transition: opacity .15s; }
+.folha { width: min(430px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 16px; border-radius: 14px; color: var(--text); background: var(--win-bg); box-shadow: 0 0 0 .5px var(--separator), 0 18px 50px rgba(0, 0, 0, .35); animation: folhaDesce .22s var(--ease) both; font-size: 13px; }
+@keyframes folhaDesce { from { transform: translateY(-24px) scale(.98); opacity: 0; } }
+.folha-linha { display: grid; grid-template-columns: 98px 1fr; align-items: center; gap: 10px; }
+.folha-linha > span { text-align: right; color: var(--text-2); }
+.folha .field { width: 100%; height: 28px; font-size: 13px; }
+.folha-dica { margin: 0; min-height: 0; font-size: 12px; line-height: 1.4; color: var(--text-2); }
+.folha-dica:empty { display: none; }
+.folha-salvar .folha-dica { padding-left: 108px; }
+.folha-dica.erro { color: #ff453a; }
+.folha-botoes { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.folha-botoes .btn { height: 26px; padding: 0 14px; }
+.folha-botoes .btn[disabled] { opacity: .45; }
+.folha-botoes .perigo { color: #ff3b30; }
+.folha-botoes .esq { margin-right: auto; }
+.folha-aviso p { margin: 0; line-height: 1.45; color: var(--text-2); }
+.folha-aviso b, .folha-titulo { font-size: 14px; }
+.folha-abrir { width: min(540px, 100%); }
+.folha-grande { display: flex; align-items: center; gap: 14px; text-align: left; padding: 12px 14px; border: 0; border-radius: 11px; cursor: default; color: var(--text); background: rgba(var(--accent-rgb), .12); }
+.folha-grande:hover, .folha-grande.rhover { background: rgba(var(--accent-rgb), .19); }
+.folha-grande:focus-visible { outline: 3px solid rgba(var(--accent-rgb), .5); }
+.folha-grande svg { width: 32px; height: 32px; display: block; color: var(--accent); }
+.folha-grande b, .folha-grande small { display: block; } .folha-grande small { margin-top: 2px; color: var(--text-2); }
+.folha-sub { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; color: var(--text-2); margin-top: 2px; } .folha-sub .field { width: 180px; }
+.folha-lista { flex: 1 1 210px; min-height: 90px; max-height: 260px; overflow: auto; border-radius: 9px; background: var(--field-bg); padding: 4px; outline: none; touch-action: pan-y; }
+.folha-item { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 6px; cursor: default; }
+.folha-item.sel { background: var(--accent); color: #fff; } .folha-item.sel small { color: rgba(255, 255, 255, .8); }
+.folha-ic { width: 22px; height: 22px; flex: none; } .folha-ic svg, .folha-ic img { width: 100%; height: 100%; }
+.folha-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folha-item small { flex: none; color: var(--text-2); font-size: 11.5px; }
+.folha-vazio { text-align: center; color: var(--text-2); margin: 26px 0; }
+@media (max-width: 520px) { .folha-linha { grid-template-columns: 94px 1fr; } .folha-salvar .folha-dica { padding-left: 0; } .folha .field { height: 34px; font-size: 16px; } .folha-botoes .btn { height: 34px; border-radius: 9px; } .folha-item { padding: 9px 8px; } .folha-item small:last-child { display: none; } .folha-sub .field { width: 150px; } }
+/* painel da IA (js/ia.js) */
+.folha-ia { width: min(520px, 100%); }
+.ia-texto, .ia-privacidade { margin: 0; color: var(--text-2); line-height: 1.4; }
+.ia-privacidade { font-size: 11.5px; }
+.folha .ia-campo { height: auto; min-height: 110px; resize: vertical; padding: 8px 10px; font: inherit; line-height: 1.45; }
+.ia-modo { align-self: flex-start; }
+.ia-foto { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-2); }
+.ia-foto img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; }
+.ia-foto span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 520px) { .folha .ia-campo { font-size: 16px; } }

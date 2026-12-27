@@ -1,0 +1,43 @@
+/* Cais instalado no iPhone (classes postas por js/main.js).
+   1. O iOS abre o app instalado uma barra de status mais baixo que a tela e deixa uma faixa vazia no rodapé.
+      Com a raiz em 100vh ele cresce até o fim (em cerca de um segundo) e avisa com resize. 100% e 100dvh não resolvem. */
+@media (display-mode: standalone), (display-mode: fullscreen) { html, body { height: 100vh; } }
+html.ios-app, html.ios-app body { height: 100vh; }
+html.ios-app .pn { min-height: 100vh; }
+html:has(body.mode-panel), html:has(body.mode-trackpad) { --fundo: #0b0d16; }
+
+/* 2. Do iOS 26 em diante, o sistema desenha um borrão abaixo da barra de status, e nada na página desliga isso. Medido
+      num iPhone de 393 pt (barra de status de 59): forte até ~60 pt, enfraquece e some perto de 96. Com 22 de folga, o
+      texto da barra de menus fica entre 90 e 102 pt, já nítido. Deitado não há barra de status (inset 0), e a folga some. */
+html.ios-vidro { --folga-ios: min(22px, calc(env(safe-area-inset-top, 0px) * 10)); }
+
+/* Em pé, a barra de menus vira uma cápsula de vidro, como o Dock, com alvos maiores para o dedo. */
+@media (orientation: portrait) {
+  html.ios-app #os { --menubar-h: 34px; }
+  html.ios-app #menubar { padding-left: 14px; padding-right: 12px; padding-bottom: 4px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.ios-app #menubar::before {
+    content: ""; position: absolute; z-index: -1; left: 6px; right: 6px; bottom: 4px; height: calc(var(--menubar-h) - 4px); border-radius: 13px;
+    background: var(--menubar-bg); -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%);
+    box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .16);
+  }
+  html.ios-app #os.mb-transparente #menubar::before { display: none; }
+  html.ios-app .mb-item { height: 28px; border-radius: 9px; }
+}
+
+/* Janela em tela cheia: o conteúdo respeita a barra de status e a Dynamic Island. */
+.window.fullscreen { padding: var(--topo) var(--dir) 0 var(--esq); }
+
+/* 3. Modo ios-opaco (ícone instalado com a barra de status "default"), em pé: a barra de menus fica colada embaixo do
+      relógio. O Safari só deixa de borrar esse trecho, e pinta a barra de status da mesma cor, quando há no topo um
+      elemento fixo, da largura da tela e de cor lisa. Por isso ela é fixa, sem vidro, e não some na tela cheia. */
+html.ios-opaco, html.ios-opaco body { height: 100%; }
+html.ios-opaco #os { --menubar-h: 32px; }
+html.ios-opaco #menubar, html.ios-opaco #os.mb-transparente #menubar {
+  position: fixed; padding-bottom: 0; background: var(--papel-topo, #14143c); color: #fff; text-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html.ios-opaco.papel-claro #menubar, html.ios-opaco.papel-claro #os.mb-transparente #menubar { color: #000; }
+html.ios-opaco #menubar::before { display: none; }
+html.ios-opaco #os.fullscreen-mode #menubar { transform: none; }
+html.ios-opaco .window.fullscreen { padding-top: var(--menubar-h); }
+html.ios-opaco .pn-top { position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding-left: 16px; padding-right: 16px; background: #1a2049; }

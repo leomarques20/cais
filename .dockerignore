@@ -1,0 +1,8 @@
+server/node_modules
+.git
+.DS_Store
+tools
+.chave-ssh.txt
+fly.toml
+Dockerfile
+teste-local
